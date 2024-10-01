@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: COURSE-SERVICE
+  config:
+    import: optional:configserver:http://localhost:8888
+  cloud:
+    config:
+      fail-fast: true
+      enabled: true
+config:
+  name: local
+server:
+  port: 0
+eureka:
+  client:
+    fetchRegistry: true
+    enabled: true
+    service-url:
+      defaultZone: http://localhost:8082/eureka/

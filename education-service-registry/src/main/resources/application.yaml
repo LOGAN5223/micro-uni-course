@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: education-service-registry
+  datasource:
+    url: jdbc:h2:mem:educationdb
+    username: root
+    password: rootroot
+    driver-class-name: org.h2.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create
+  h2:
+    console:
+      enabled: true
+server:
+  port: 8082
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false

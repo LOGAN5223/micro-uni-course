@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: APPLICATION-GATEWAY
+  cloud:
+    gateway:
+      routes:
+        - id: course-service
+          uri: lb://COURSE-SERVICE
+          predicates:
+            - Path=/course/**
+          filters:
+            - AuthenticationFilter
+
+        - id: education-service
+          uri: lb://EDUCATION-SERVICE
+          predicates:
+            - Path=/education/**
+          filters:
+            - AuthenticationFilter
+
+        - id: main-education-service
+          uri: lb://MAIN-EDUCATION-SERVICE
+          predicates:
+            - Path=/main-education/**
+          filters:
+            - AuthenticationFilter
+
+        - id: identity-service
+          uri: lb://IDENTITY-SERVICE
+          predicates:
+              - Path=/auth/**
+server:
+  port: 8088
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8082/eureka/

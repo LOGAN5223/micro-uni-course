@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: config-server
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/LOGAN5223/micro-uni-course-config
+          username:
+          password:
+          default-label: main
+          search-paths: "{application}"
+server:
+  port: 8888
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8082/eureka/
