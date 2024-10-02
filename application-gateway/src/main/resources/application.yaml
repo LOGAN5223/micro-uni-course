@@ -29,8 +29,15 @@ spring:
           uri: lb://IDENTITY-SERVICE
           predicates:
               - Path=/auth/**
+
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/micro-uni-course
 server:
-  port: 8088
+  port: 8761
 eureka:
   client:
     service-url:

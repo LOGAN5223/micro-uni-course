@@ -1,32 +1,27 @@
 package org.example.identityservice.controller;
 
 import org.example.identityservice.dto.AuthRequest;
-import org.example.identityservice.entity.UserModel;
-import org.example.identityservice.service.AuthService;
+import org.example.identityservice.dto.RegRequest;
 import org.example.identityservice.service.KeycloakService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+import reactor.core.publisher.Mono;
+
+import java.util.Map;
 
 @RestController
 @RequestMapping("/auth")
 public class AuthController {
 //    @Autowired
 //    private AuthenticationManager authenticationManager;
-
-    @Autowired
-    private AuthService authService;
-
-    @Autowired
-    private KeycloakService keycloakService;
-
-    @PostMapping("/reg")
-    public String addNewUser(@RequestBody UserModel userModel){
-        return authService.saveUser(userModel);
-    }
-
+//
+//    @Autowired
+//    private AuthService authService;
+//    @PostMapping("/reg")
+//    public String addNewUser(@RequestBody UserModel userModel){
+//        return authService.saveUser(userModel);
+//    }
+//
 //    @PostMapping("/token")
 //    public String getToken(@RequestBody AuthRequest authRequest){
 //        Authentication authentication = authenticationManager.authenticate(
@@ -39,33 +34,22 @@ public class AuthController {
 //            throw new RuntimeException("Auth failed");
 //        }
 //    }
-
-    @PostMapping("/token")
-    public String getToken(@RequestBody AuthRequest authRequest){
-        keycloakService.getToken(authRequest.getUsername(), authRequest.getPassword()).subscribe(data -> {
-            // Работа с данными
-            System.out.println("Полученные данные: " + data);
-            System.out.println("+++++++++++++++++++++++++++++\n" + data.get("refresh_token"));
-            authService.validateToken(String.valueOf(data.get("refresh_token")));
-        }, error -> {
-            // Обработка ошибки
-            System.err.println("Ошибка: " + error.getMessage());
-        });
-
-        keycloakService.getToken(authRequest.getUsername(), authRequest.getPassword()).map(data -> {
-            System.out.println("Данные: " + data);
-            return data;
-        });
-        return keycloakService.getToken(authRequest.getUsername(), authRequest.getPassword()).map(data -> {
-            System.out.println("Данные: " + data);
-            return data;
-        }).toString();
-    }
-
-
+//
 //    @GetMapping("/validate")
 //    public String validateToken(@RequestParam("token") String token){
 //        authService.validateToken(token);
 //        return "Token is valid";
 //    }
+    @Autowired
+    private KeycloakService keycloakService;
+
+    @PostMapping("/token")
+    public Mono<Map<String, Object>> getToken(@RequestBody AuthRequest authRequest) {
+        return keycloakService.getToken(authRequest.getUsername(), authRequest.getPassword());
+    }
+
+    @PostMapping("/reg")
+    public String createUser(@RequestBody RegRequest regRequest) {
+        return keycloakService.createUser(regRequest.getUsername(), regRequest.getPassword(), regRequest.getEmail(), regRequest.getFirstName(), regRequest.getLastName());
+    }
 }

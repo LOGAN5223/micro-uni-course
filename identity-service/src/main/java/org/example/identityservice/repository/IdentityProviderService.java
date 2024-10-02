@@ -1,4 +1,4 @@
-package org.example.identityservice.service;
+package org.example.identityservice.repository;
 
 import reactor.core.publisher.Mono;
 

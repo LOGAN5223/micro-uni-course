@@ -4,11 +4,11 @@ import lombok.Builder;
 
 @Builder(setterPrefix = "with")
 public record AuthRequest(
-    String email,
-    String password
+        String username,
+        String password
 ) {
     public String getUsername() {
-        return this.email;
+        return this.username;
     }
 
     public String getPassword() {
