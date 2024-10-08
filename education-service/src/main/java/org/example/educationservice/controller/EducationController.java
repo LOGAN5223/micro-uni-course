@@ -8,6 +8,9 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
+
 @RestController
 @RequestMapping("/education")
 public class EducationController {
@@ -15,8 +18,13 @@ public class EducationController {
     @Autowired
     private EducationService educationService;
 
+//    @GetMapping("/{uuid}")
+//    public EducationResponseDto getEducation(@PathVariable String uuid){
+//        return educationService.getEducation(uuid);
+//    }
+
     @GetMapping("/{uuid}")
-    public EducationResponseDto getEducation(@PathVariable String uuid){
-        return educationService.getEducation(uuid);
+    public CompletableFuture<EducationResponseDto> getEducation(@PathVariable String uuid) throws ExecutionException, InterruptedException {
+        return educationService.sendRequest(uuid);
     }
 }

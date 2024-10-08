@@ -1,8 +1,8 @@
 package org.example.maineducationservice.service;
 
 import lombok.RequiredArgsConstructor;
+import org.example.applicationcore.dto.MainEducationResponseDto;
 import org.example.maineducationservice.dao.MainEducationDAO;
-import org.example.maineducationservice.dto.MainEducationResponseDto;
 import org.example.maineducationservice.mapper.MainEducationMapper;
 import org.example.maineducationservice.repo.MainEducationRepo;
 import org.springframework.beans.factory.annotation.Autowired;

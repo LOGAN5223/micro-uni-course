@@ -1,7 +1,7 @@
 package org.example.courseservice.mapper;
 
+import org.example.applicationcore.dto.CourseResponseDto;
 import org.example.courseservice.dao.CourseDAO;
-import org.example.courseservice.dto.CourseResponseDto;
 import org.mapstruct.Builder;
 import org.mapstruct.Mapper;
 import org.mapstruct.MappingConstants;

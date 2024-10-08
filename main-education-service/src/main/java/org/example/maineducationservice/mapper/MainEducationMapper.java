@@ -1,7 +1,7 @@
 package org.example.maineducationservice.mapper;
 
+import org.example.applicationcore.dto.MainEducationResponseDto;
 import org.example.maineducationservice.dao.MainEducationDAO;
-import org.example.maineducationservice.dto.MainEducationResponseDto;
 import org.mapstruct.Builder;
 import org.mapstruct.Mapper;
 import org.mapstruct.MappingConstants;

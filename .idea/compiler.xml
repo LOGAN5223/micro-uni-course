@@ -14,11 +14,13 @@
         <module name="education-service-registry" />
         <module name="identity-service" />
         <module name="micro-uni-course-config-server" />
+        <module name="application-core" />
       </profile>
     </annotationProcessing>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="application-core" options="-parameters" />
       <module name="application-gateway" options="-parameters" />
       <module name="course-service" options="-parameters" />
       <module name="education-service" options="-parameters" />

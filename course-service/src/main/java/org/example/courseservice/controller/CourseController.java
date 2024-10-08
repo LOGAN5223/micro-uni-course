@@ -1,6 +1,6 @@
 package org.example.courseservice.controller;
 
-import org.example.courseservice.dto.CourseResponseDto;
+import org.example.applicationcore.dto.CourseResponseDto;
 import org.example.courseservice.service.CourseService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;

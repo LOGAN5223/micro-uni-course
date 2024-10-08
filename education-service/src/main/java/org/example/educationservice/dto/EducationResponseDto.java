@@ -1,8 +1,9 @@
 package org.example.educationservice.dto;
 
 import lombok.Builder;
-import org.example.maineducationservice.dto.MainEducationResponseDto;
-import org.example.courseservice.dto.CourseResponseDto;
+import org.example.applicationcore.dto.CourseResponseDto;
+import org.example.applicationcore.dto.MainEducationResponseDto;
+
 import java.util.List;
 
 @Builder(setterPrefix = "with")

@@ -1,6 +1,6 @@
 package org.example.maineducationservice.controller;
 
-import org.example.maineducationservice.dto.MainEducationResponseDto;
+import org.example.applicationcore.dto.MainEducationResponseDto;
 import org.example.maineducationservice.service.MainEducationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
