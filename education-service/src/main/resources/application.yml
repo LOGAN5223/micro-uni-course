@@ -8,6 +8,18 @@ spring:
       fail-fast: true
       enabled: true
   kafka:
+    consumer:
+      bootstrap-servers: localhost:9092, localhost:9094
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      #      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      group-id: education-service
+      properties:
+        spring:
+          json:
+            trusted:
+              packages: "org.example.core.dto"
+        spring.json.value.default.type: org.example.core.dto.EducationResponseDto
     producer:
       bootstrap-servers: localhost:9092, localhost:9094
       key-serializer: org.apache.kafka.common.serialization.StringSerializer

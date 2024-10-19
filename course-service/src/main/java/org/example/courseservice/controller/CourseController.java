@@ -1,6 +1,6 @@
 package org.example.courseservice.controller;
 
-import org.example.applicationcore.dto.CourseResponseDto;
+import org.example.core.dto.CourseResponseDto;
 import org.example.courseservice.service.CourseService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -20,7 +20,7 @@ public class CourseController {
 
     @Value("${config.name}")
     String name = "def";
-    @Value("${spring.datasource.url}")
+    @Value("${spring.application.name}")
     String data = "a";
     @GetMapping("/status")
     public void check(){

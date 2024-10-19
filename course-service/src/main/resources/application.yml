@@ -18,15 +18,15 @@ spring:
         spring:
           json:
             trusted:
-              packages: "org.example.applicationcore.event"
-        spring.json.value.default.type: org.example.applicationcore.event.EducationGetEvent
+              packages: "org.example.core.event"
+            value:
+              default:
+                type: org.example.core.event.EducationGetEvent
 config:
   name: local
 server:
   port: 0
 eureka:
   client:
-    fetchRegistry: true
-    enabled: true
     service-url:
       defaultZone: http://localhost:8082/eureka/

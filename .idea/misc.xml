@@ -12,6 +12,7 @@
         <option value="$PROJECT_DIR$/identity-service/pom.xml" />
         <option value="$PROJECT_DIR$/micro-uni-course-config-server/pom.xml" />
         <option value="$PROJECT_DIR$/application-core/pom.xml" />
+        <option value="$PROJECT_DIR$/core/pom.xml" />
       </list>
     </option>
   </component>

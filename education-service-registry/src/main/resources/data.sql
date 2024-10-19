@@ -13,6 +13,16 @@ create table if not exists COURSES
     DESCRIPTION     CHARACTER VARYING,
     CERTIFICATE_URL CHARACTER VARYING
 );
+
+create table if not exists PROCESSED_EVENTS
+(
+    ID         bigint auto_increment,
+    MESSAGE_ID text not null,
+    EVENT_KEY  text not null,
+    constraint processed_events_pk
+        primary key (ID)
+);
+
 create table if not exists USER_MODELS
 (
     ID bigint auto_increment,

@@ -84,7 +84,7 @@
         </dependency>
         <dependency>
             <groupId>org.example</groupId>
-            <artifactId>application-core</artifactId>
+            <artifactId>core</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>
     </dependencies>

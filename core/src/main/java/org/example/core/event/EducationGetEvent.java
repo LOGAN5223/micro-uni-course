@@ -1,9 +1,7 @@
-package org.example.applicationcore.event;
+package org.example.core.event;
 
-import lombok.Getter;
-import lombok.Setter;
-import org.example.applicationcore.dto.CourseResponseDto;
-import org.example.applicationcore.dto.MainEducationResponseDto;
+import org.example.core.dto.CourseResponseDto;
+import org.example.core.dto.MainEducationResponseDto;
 
 import java.util.List;
 

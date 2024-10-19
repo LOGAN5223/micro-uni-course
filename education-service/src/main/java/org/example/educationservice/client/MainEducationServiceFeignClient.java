@@ -2,13 +2,11 @@ package org.example.educationservice.client;
 
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import io.github.resilience4j.retry.annotation.Retry;
-import org.antlr.v4.runtime.misc.NotNull;
-import org.example.applicationcore.dto.MainEducationResponseDto;
+import org.example.core.dto.MainEducationResponseDto;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
-import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 

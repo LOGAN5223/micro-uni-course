@@ -1,13 +1,17 @@
 package org.example.maineducationservice.handler;
 
-import org.example.applicationcore.event.EducationGetEvent;
-import org.example.maineducationservice.repo.MainEducationRepo;
+import jakarta.transaction.Transactional;
+import org.example.core.dto.EducationResponseDto;
+import org.example.core.event.EducationGetEvent;
+import org.example.maineducationservice.persistence.entity.ProcessedEventEntity;
+import org.example.maineducationservice.repo.ProcessedEventEntityRepository;
 import org.example.maineducationservice.service.MainEducationService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.messaging.handler.annotation.Header;
-import org.springframework.messaging.handler.annotation.SendTo;
+import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.stereotype.Service;
 import org.springframework.kafka.support.KafkaHeaders;
 
@@ -18,13 +22,26 @@ public class EducationCreatedEventsHandler {
     private MainEducationService mainEducationService;
 
     @Autowired
-    private KafkaTemplate<String, EducationGetEvent> kafkaTemplate;
+    private KafkaTemplate<String, EducationResponseDto> kafkaTemplate;
+    @Autowired
+    private ProcessedEventEntityRepository processedEventEntityRepository;
 
+    @Transactional
     @KafkaListener(topics = "main-education-request-topic", groupId = "education-created-events")
-    public void answer(EducationGetEvent educationGetEvent,
-                         @Header(KafkaHeaders.RECEIVED_KEY) String eventKey){
-        educationGetEvent.setMainEducationResponseDtoList(mainEducationService.getMainEducation(educationGetEvent.getUuid()));
-        System.out.println(educationGetEvent.toString());
-        kafkaTemplate.send("main-education-response-topic", eventKey, educationGetEvent);
+    public void answer(@Payload EducationGetEvent educationGetEvent, @Header("messageId") String messageId,
+                         @Header(KafkaHeaders.RECEIVED_KEY) String eventKey) {
+        ProcessedEventEntity processedEventEntity = processedEventEntityRepository.findByMessageId(messageId);
+
+        EducationResponseDto response = new EducationResponseDto();
+        response.setMainEducationResponseDtoList(mainEducationService.getMainEducation(educationGetEvent.getUuid()));
+        kafkaTemplate.send("main-education-response-topic", eventKey, response);
+        if (processedEventEntity != null) {
+            return;
+        }
+        try{
+            processedEventEntityRepository.save(new ProcessedEventEntity(messageId, educationGetEvent.getEventKey()));
+        }catch (DataIntegrityViolationException e){
+            throw new RuntimeException(e);
+        }
     }
 }

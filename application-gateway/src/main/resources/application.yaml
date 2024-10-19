@@ -37,7 +37,7 @@ spring:
         jwt:
           issuer-uri: http://localhost:8080/realms/micro-uni-course
 server:
-  port: 8761
+  port: 8090
 eureka:
   client:
     service-url:

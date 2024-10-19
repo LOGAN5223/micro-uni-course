@@ -1,6 +1,6 @@
 package org.example.educationservice.controller;
 
-import org.example.educationservice.dto.EducationResponseDto;
+import org.example.core.dto.EducationResponseDto;
 import org.example.educationservice.service.EducationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -24,7 +24,11 @@ public class EducationController {
 //    }
 
     @GetMapping("/{uuid}")
-    public CompletableFuture<EducationResponseDto> getEducation(@PathVariable String uuid) throws ExecutionException, InterruptedException {
-        return educationService.sendRequest(uuid);
+    public EducationResponseDto getEducation(@PathVariable String uuid) throws ExecutionException, InterruptedException {
+        // Используем CompletableFuture для асинхронной обработки
+        CompletableFuture<EducationResponseDto> future = educationService.sendRequest(uuid);
+
+        // Ожидаем завершения обоих consumer-ов и возврат данных
+        return future.get();  // Метод get() будет блокирующим до тех пор, пока оба результата не будут готовы
     }
 }
